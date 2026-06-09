@@ -33,7 +33,18 @@ foreach(FileInfo archivo in archivos){
 }
 
 // crear un archivo con extensión csv, llamado "reporte_archivos.csv" en el mismo directorio que se está analizando
+string rutaArchivo = Path.Combine(ruta, "reporte_archivos.csv");
 // Este archivo CSV deberá contener la siguiente información en columnas separadas: 
 // nombre del archivo con su extension
 // tamanio del archivo en kb, redondeado a dos decimales
 // fecha y hora de ultima modificacion
+if (!File.Exists(rutaArchivo)){
+    using (StreamWriter sw = new StreamWriter(rutaArchivo))
+        {
+            foreach(FileInfo archivo in archivos){
+                // listar archivos
+                double kb = archivo.Length / 1000;
+                sw.WriteLine($"{archivo.Name};{Math.Round(kb,2)};{archivo.LastWriteTime}");
+            }
+        } 
+}
