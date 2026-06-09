@@ -1,6 +1,8 @@
 ﻿using System.IO;
 
 string ruta;
+ruta  = "../archivos";
+/*
 do{
     // solicitar al usuario que ingrese el path de un directorio que desea analizar
     Console.WriteLine("Ingrese la ruta del directorio");
@@ -11,10 +13,24 @@ do{
         Console.WriteLine("No existe la ruta especificada.");
     }    
 } while (!Directory.Exists(ruta));
-
+*/
 //listar en la consola Todas las carpetas que se encuentran en ese path (nombre)
-// los archivos que se encuentran directamente en esa carpeta (nombre de archivo y tamaño en kilobytes)
-
+Console.WriteLine("El directorio contiene los siguientes subdirectorios:");
+string [] carpetas = Directory.GetDirectories(ruta);
+foreach(string carpeta in carpetas){
+    // listar carpetas
+    Console.WriteLine(carpeta);
+}
+            
+//listar los archivos que se encuentran directamente en esa carpeta (nombre de archivo y tamaño en kilobytes)
+Console.WriteLine("El directorio contiene los siguientes archivos:");
+DirectoryInfo di = new DirectoryInfo(ruta);
+FileInfo[] archivos = di.GetFiles();
+foreach(FileInfo archivo in archivos){
+    // listar archivos
+    double kb = archivo.Length / 1000;
+    Console.WriteLine($"{archivo.Name}: {Math.Round(kb,2)} KB");
+}
 
 // crear un archivo con extensión csv, llamado "reporte_archivos.csv" en el mismo directorio que se está analizando
 // Este archivo CSV deberá contener la siguiente información en columnas separadas: 
