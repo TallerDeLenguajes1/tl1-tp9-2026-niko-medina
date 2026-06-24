@@ -1,8 +1,8 @@
 ﻿using System.IO;
 
 string ruta;
-ruta  = "../archivos";
-/*
+//ruta  = "../archivos";
+
 do{
     // solicitar al usuario que ingrese el path de un directorio que desea analizar
     Console.WriteLine("Ingrese la ruta del directorio");
@@ -13,7 +13,7 @@ do{
         Console.WriteLine("No existe la ruta especificada.");
     }    
 } while (!Directory.Exists(ruta));
-*/
+
 //listar en la consola Todas las carpetas que se encuentran en ese path (nombre)
 Console.WriteLine("El directorio contiene los siguientes subdirectorios:");
 string [] carpetas = Directory.GetDirectories(ruta);
@@ -32,17 +32,14 @@ foreach(FileInfo archivo in archivos){
     Console.WriteLine($"{archivo.Name}: {Math.Round(kb,2)} KB");
 }
 
-// crear un archivo con extensión csv, llamado "reporte_archivos.csv" en el mismo directorio que se está analizando
+// crear un archivo "reporte_archivos.csv"
 string rutaArchivo = Path.Combine(ruta, "reporte_archivos.csv");
-// Este archivo CSV deberá contener la siguiente información en columnas separadas: 
-// nombre del archivo con su extension
-// tamanio del archivo en kb, redondeado a dos decimales
-// fecha y hora de ultima modificacion
+
 if (!File.Exists(rutaArchivo)){
     using (StreamWriter sw = new StreamWriter(rutaArchivo))
         {
             foreach(FileInfo archivo in archivos){
-                // listar archivos
+                // escribir la informacion de cada archivo
                 double kb = archivo.Length / 1000;
                 sw.WriteLine($"{archivo.Name};{Math.Round(kb,2)};{archivo.LastWriteTime}");
             }

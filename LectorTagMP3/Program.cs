@@ -1,34 +1,46 @@
-﻿static class Id3v1Tag{
-    string Header;
-    string Titulo;
-    string Artista;
-    string Album;
-    string Anio;
-    string Comentario;
-    string Genero;
-}
+﻿using Tag;
+using System.IO;
+using System.Text;
 // El programa deberá leer esta información, cargar en una instancia de una clase Id3v1Tag y luego
 //mostrar por consola el título, artista, álbum y año de la canción.
 
 string ruta = "../archivos/archivo.mp3";
 
-using (FileStream fs = File.OpenRead(ruta))
-{   // verificar que hayan al menos 128 bytes !!!
+if (File.Exists(ruta))
+{
+    using FileStream fs = File.OpenRead(ruta);
+    // verificar que hayan al menos 128 bytes !!!
 
     fs.Seek(-128, SeekOrigin.End); // empezar a leer desde el final - 128 bytes
     byte[] buffer = new byte[128];
-    
+
     Encoding ascii = Encoding.ASCII;
-    
-    fs.Read(buffer, 0, 128);
+
+    int v = fs.Read(buffer, 0, 128);
 
     string header = ascii.GetString(buffer, 0, 3);
 
-    if(header == "TAG"){
+    if (header == "TAG")
+    {
         // leer los otros datos
-        string titulo = ascii.GetString(buffer, 3, 30);
-        string artista = ascii.GetString(buffer, 33, 30);
+        Id3v1Tag mp3 = new Id3v1Tag
+        {
+            Titulo = ascii.GetString(buffer, 3, 30),
+            Artista = ascii.GetString(buffer, 33, 30),
+            Album = ascii.GetString(buffer, 63, 30),
+            Anio = ascii.GetString(buffer, 93, 4),
+            Comentario = ascii.GetString(buffer, 97, 30),
+            Genero = buffer[127]
+        };
+    } else
+    {
+        Console.WriteLine("No se pudo leer el Tag");
     }
+} else
+{
+    Console.WriteLine("No existe el archivo.");
+}
+
     
 
     /*-------------EJEMPLO-------------
@@ -58,7 +70,7 @@ using (FileStream fs = File.OpenRead(ruta))
         Console.WriteLine(temp.GetString(b,0,readLen));
     }
     */
-}
+
 
 //Para abrir el archivo en modo de lectura binaria: System.IO.FileStream
 // Método crucial para posicionar el lector al final del archivo: FileStream.Seek()
